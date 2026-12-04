@@ -163,3 +163,17 @@ pred naslednymi opravami obsluhy prerusenia; nie su novym testom oprav.
 
 Metodu, opakovania, audit, starsie kontroly pristupu a obmedzenia opisuje
 [zaznam z 27.10.2026](measurements/http-2026-10-27.md).
+
+## Rozsirene meranie zo 04.12.2026
+
+V softverovom labe bola dokoncena nova seria:
+tri opakovania po 200 HTTP poziadaviek v kazdom rezime idle, TCP UL a TCP DL.
+Ciel TCP bol 50 Mbit/s, dlzka zataze 90 s a planovany interval HTTP 0.4 s.
+Vsetkych 1800 pokusov bolo uspesnych; pri vsetkych 1200 pokusoch UL/DL
+je v CSV potvrdeny prekryv so zatazou.
+
+Median/p95 v ms: idle 4.6035/5.207, UL 4.8310/8.412 a DL 4.6975/8.659.
+Statistiky boli nezavisle prepocitane z CSV. Ide o cas HTTP operacie vratane
+TCP spojenia, nie o ciste RTT alebo meranie realneho radioveho pristupu.
+Presny prikaz, jednotlive opakovania, podkladovy CSV, grafy a obmedzenia su
+v [protokole zo 04.12.2026](measurements/http-2026-12-04.md).
